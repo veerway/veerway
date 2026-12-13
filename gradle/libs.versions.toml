@@ -1,0 +1,30 @@
+# qva-fvxd: version catalog for the Gradle publication path.
+#
+# Freshness policy (user requirement: "latest versions of external libraries must be
+# pulled automatically"):
+#   - libtor.so JNI: LATEST-AT-BUILD, fetched with checksum verification
+#     by scripts/bootstrap.sh (Maven Central metadata) on every run -
+#     see the qva-hadn bootstrap. Gradle consumes the staged outputs (libs/).
+#   - androidx / kotlin artifacts below: PINNED for reproducible builds, refreshed to
+#     the latest STABLE release by `scripts/deps-refresh.sh` (reads maven-metadata.xml,
+#     rewrites this file). Run it before cutting a release; the script is idempotent.
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+compose = "1.13.1"
+material3 = "1.5.0"
+activityCompose = "1.13.0"
+coroutines = "1.11.0"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# AGP 9.0+ has built-in Kotlin support - org.jetbrains.kotlin.android is NOT applied;
+# only the Compose compiler plugin is added, pinned to the same kotlin version.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

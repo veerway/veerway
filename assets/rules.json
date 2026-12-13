@@ -1,0 +1,958 @@
+[
+ {
+  "route": "direct",
+  "domain": ".couchsurfing.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".production-origin-cdn.couchsurfing.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".reddit.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".redd.it"
+ },
+ {
+  "route": "direct",
+  "domain": ".redditstatic.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".redditmedia.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".recurly.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".d2dc5pqqtzsz5o.cloudfront.net"
+ },
+ {
+  "route": "direct",
+  "domain": ".d3ein8cez2g7jh.cloudfront.net"
+ },
+ {
+  "route": "direct",
+  "domain": ".api.deepseek.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".youtube.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".googlevideo.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".ggpht.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".ytimg.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".youtube.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".youtu.be"
+ },
+ {
+  "route": "direct",
+  "domain": ".youtube-nocookie.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".snapchat.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".sc-gw.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discord.gg"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discord.media"
+ },
+ {
+  "route": "tpws",
+  "domain": "gateway.discord.gg"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discord.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discordapp.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "cdn.discordapp.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "media.discordapp.net"
+ },
+ {
+  "route": "tpws",
+  "domain": "dl.discordapp.net"
+ },
+ {
+  "route": "tpws",
+  "domain": "updates.discord.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "api.discord.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "status.discord.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discord.net"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discordstatus.com"
+ },
+ {
+  "route": "tpws",
+  "domain": ".discord.co"
+ },
+ {
+  "route": "tpws",
+  "domain": "discord-activities.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "discord.space"
+ },
+ {
+  "route": "tpws",
+  "domain": "discordservers.com"
+ },
+ {
+  "route": "tpws",
+  "domain": "discordapp.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".youtubei.googleapis.com"
+ },
+ {
+  "route": "tor",
+  "domain": "grok.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".grok.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".x.ai"
+ },
+ {
+  "route": "tor",
+  "domain": ".stream-io-api.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".research.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".couchers.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".instagram.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".threads.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".threads.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".fbcdn.net"
+ },
+ {
+  "route": "tor",
+  "domain": "download2.gluonhq.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".nordcdn.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".expressvpn.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".d3js.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".openai.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".whatsapp.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".whatsapp.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".google.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".gstatic.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".chatgpt.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".chat.deepseek.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".platform.deepseek.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".www.deepseek.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".verint-cdn.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".imf.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".linkedin.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".nvidia.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".openclaw.ai"
+ },
+ {
+  "route": "tor",
+  "domain": ".nousresearch.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".npmjs.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".licdn.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".adobedtm.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".belavia.by"
+ },
+ {
+  "route": "tor",
+  "domain": ".websky.aero"
+ },
+ {
+  "route": "tor",
+  "domain": ".s3-us-west-2.amazonaws.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".x.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".invideo.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".oaistatic.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".cfapi.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".openstreetmap.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".canva.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".googleadservices.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".cdninstagram.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".nextcloud.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".localai.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".microsoft.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".mistral.ai"
+ },
+ {
+  "route": "tor",
+  "domain": ".4pda.to"
+ },
+ {
+  "route": "tor",
+  "domain": ".psiphon.ca"
+ },
+ {
+  "route": "tor",
+  "domain": ".overpass-api.de"
+ },
+ {
+  "route": "tor",
+  "domain": ".overpass-turbo.eu"
+ },
+ {
+  "route": "tor",
+  "domain": ".cookielaw.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".sstatic.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".fbsbx.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".google-analytics.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".slowly.app"
+ },
+ {
+  "route": "tor",
+  "domain": ".getslowly.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".googlesyndication.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".doubleclick.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".facebook.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".facebook.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".termly.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".deepstatemap.live"
+ },
+ {
+  "route": "tor",
+  "domain": ".redgifs.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".livedeepstatemap.live"
+ },
+ {
+  "route": "tor",
+  "domain": ".twimg.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".twitter.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".oaiusercontent.com"
+ },
+ {
+  "route": "tor",
+  "domain": "chatgpt.com"
+ },
+ {
+  "route": "tor",
+  "domain": "openai.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".cloudflareinsights.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".torproject.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".jetbrains.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegram.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegram.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".t.me"
+ },
+ {
+  "route": "tor",
+  "domain": ".telesco.pe"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegram.me"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegra.ph"
+ },
+ {
+  "route": "tor",
+  "domain": ".tg.dev"
+ },
+ {
+  "route": "tor",
+  "domain": ".telega.one"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegram.dog"
+ },
+ {
+  "route": "tor",
+  "domain": ".comments.app"
+ },
+ {
+  "route": "tor",
+  "domain": ".graph.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".telegram.space"
+ },
+ {
+  "route": "tor",
+  "domain": ".tx.me"
+ },
+ {
+  "route": "tor",
+  "domain": ".unicornbooty.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".sqaces.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".hrntru.com"
+ },
+ {
+  "route": "tor",
+  "domain": "openrouter.ai"
+ },
+ {
+  "route": "tor",
+  "domain": ".openrouter.ai"
+ },
+ {
+  "route": "tor",
+  "domain": "claude.ai"
+ },
+ {
+  "route": "tor",
+  "domain": ".claude.ai"
+ },
+ {
+  "route": "tor",
+  "domain": "claude.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".claude.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".anthropic.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".claudeusercontent.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".statsigapi.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".browser-intake-datadoghq.com"
+ },
+ {
+  "route": "tor",
+  "domain": "claude.dev"
+ },
+ {
+  "route": "tor",
+  "domain": ".claude.dev"
+ },
+ {
+  "route": "tor",
+  "domain": ".metamask.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".cx.metamask.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".infura.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".segment.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".polygon-rpc.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".llamarpc.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".ankr.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".binance.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".defibit.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".ninicoin.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".publicnode.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".bnbchain.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".cloudflare-eth.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".merkle.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".flashbots.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".drpc.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".1rpc.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".avax.network"
+ },
+ {
+  "route": "tor",
+  "domain": ".ava.network"
+ },
+ {
+  "route": "tor",
+  "domain": ".optimism.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".arbitrum.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".base.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".gnosischain.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".celo.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".linea.build"
+ },
+ {
+  "route": "tor",
+  "domain": ".etherscan.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".blockscout.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".lineascan.build"
+ },
+ {
+  "route": "tor",
+  "domain": ".tonkeeper.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".tonapi.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".toncenter.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".ton.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".ton.app"
+ },
+ {
+  "route": "tor",
+  "domain": ".tonconsole.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".tonviewer.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".tonwhales.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".ton.diamonds"
+ },
+ {
+  "route": "tor",
+  "domain": ".toncoin.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".ston.fi"
+ },
+ {
+  "route": "tor",
+  "domain": ".dedust.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".getgems.io"
+ },
+ {
+  "route": "tor",
+  "domain": ".fragment.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".walletconnect.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".walletconnect.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".walletconnect.network"
+ },
+ {
+  "route": "tor",
+  "domain": ".web3modal.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".web3modal.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".reown.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".coingecko.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".coinmarketcap.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".llama.fi"
+ },
+ {
+  "route": "tor",
+  "domain": "static.snapchat.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".sc-cdn.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".bitmoji.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".strava.com"
+ },
+ {
+  "route": "tor",
+  "domain": "strava.com"
+ },
+ {
+  "route": "tor",
+  "domain": "strava.zendesk.com"
+ },
+ {
+  "route": "direct",
+  "domain": "web-assets.strava.com"
+ },
+ {
+  "route": "direct",
+  "domain": "stories.strava.com"
+ },
+ {
+  "route": "direct",
+  "domain": "press.strava.com"
+ },
+ {
+  "route": "direct",
+  "domain": "support.strava.com"
+ },
+ {
+  "route": "direct",
+  "domain": "d3nn82uaxijpm6.cloudfront.net"
+ },
+ {
+  "route": "direct",
+  "domain": "d21y75miwcfqoq.cloudfront.net"
+ },
+ {
+  "route": "tor",
+  "domain": ".cloudflareclient.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".warp.cloudflare.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".gemini.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "generativelanguage.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": ".aistudio.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "aisandbox-pa.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": "alkalimakersuite-pa.clients6.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "webchannel-alkalimakersuite-pa.clients6.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "aitestkitchen.withgoogle.com"
+ },
+ {
+  "route": "direct",
+  "domain": "assistant-s3-pa.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": "jules.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "labs.google"
+ },
+ {
+  "route": "direct",
+  "domain": "notebooklm.google"
+ },
+ {
+  "route": "direct",
+  "domain": "notebooklm.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "o.pki.goog"
+ },
+ {
+  "route": "direct",
+  "domain": "proactivebackend-pa.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": "robinfrontend-pa.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": "stitch.withgoogle.com"
+ },
+ {
+  "route": "direct",
+  "domain": "api.fitbit.com"
+ },
+ {
+  "route": "direct",
+  "domain": "fitbit-pa.googleapis.com"
+ },
+ {
+  "route": "direct",
+  "domain": "fitbit.google.com"
+ },
+ {
+  "route": "direct",
+  "domain": "fitbitvestibuleshim-pa.googleapis.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".bleachbit.org"
+ },
+ {
+  "route": "tor",
+  "domain": ".pdfgear.com"
+ },
+ {
+  "route": "tor",
+  "domain": ".revanced.app"
+ },
+ {
+  "route": "tor",
+  "domain": ".patchmypc.com"
+ },
+ {
+  "route": "tor",
+  "domain": "patchmypc.com"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.4.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.8.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.12.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.16.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.20.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.108.56.0/22"
+ },
+ {
+  "route": "tor",
+  "domain": "91.105.192.0/23"
+ },
+ {
+  "route": "tor",
+  "domain": "149.154.160.0/20"
+ },
+ {
+  "route": "tor",
+  "domain": "185.76.151.0/24"
+ },
+ {
+  "route": "tor",
+  "domain": "95.161.64.0/20"
+ }
+]

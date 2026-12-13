@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- qva-p7xn: default locale = Russian. English lives in res/values-en/strings.xml. -->
+<resources>
+    <!-- app / notification -->
+    <string name="app_name">Veerway</string>
+    <string name="notif_channel_name">Veerway</string>
+    <string name="notif_title">Veerway</string>
+    <string name="notif_tunnel_active">Туннель активен</string>
+    <!-- qva-c9l9: background transition notifications -->
+    <string name="notif_channel_transitions">Переходы</string>
+    <string name="notif_tor_progress">Tor поднимается: %1$d%%</string>
+    <string name="notif_tor_ready">Tor готов (100%)</string>
+    <string name="notif_vpn_up">VPN включён</string>
+    <string name="notif_vpn_down">VPN выключен</string>
+    <string name="notif_home_mode">Дома: LAN-режим (трафик через домашний прокси)</string>
+    <string name="notif_relay_local">Вне дома: локальный Tor</string>
+    <string name="notif_relay_public">Вне дома: публичный релей</string>
+    <string name="notif_transitions_toggle">Уведомления о переходах (Tor готов, VPN, дом/релей)</string>
+
+    <!-- header / tabs -->
+    <string name="header_version">Veerway v%1$s (сборка %2$d)</string>
+    <string name="tab_status">Статус</string>
+    <string name="tab_tor">Tor</string>
+    <string name="tab_net">Сеть</string>
+    <string name="tab_rules">Правила</string>
+    <string name="tab_diag">Диаг.</string>
+
+    <!-- status tab -->
+    <string name="btn_connect_vpn">Подключить VPN</string>
+    <string name="btn_disconnect_vpn">Отключить VPN</string>
+    <string name="auto_mode_off">Авто-режим: выключить</string>
+    <string name="auto_mode_on">Авто-режим: включить</string>
+
+    <!-- status panel (refresh) -->
+    <string name="status_bootstrap_none">Bootstrap Tor: —</string>
+    <string name="status_bootstrap_pct">Bootstrap Tor: %1$d%%</string>
+    <string name="bootstrap_not_started">Bootstrap Tor: — (не запущен)</string>
+    <string name="status_transport">Транспорт: %1$s</string>
+    <string name="transport_not_selected_label">не выбран</string>
+    <string name="status_state">Состояние: %1$s</string>
+    <string name="state_start">старт</string>
+    <string name="vpn_up">поднят</string>
+    <string name="vpn_down">не поднят</string>
+    <string name="status_tor_local">Tor: локальный, SOCKS 127.0.0.1:%1$d</string>
+    <string name="status_tor_off">Tor: не запущен ( torHost=%1$s )</string>
+    <string name="status_rules_count">Правил: %1$d</string>
+    <string name="status_home">Дом: %1$s (%2$s)</string>
+    <string name="home_mode_redirect">переадресация на LAN-прокси</string>
+    <string name="home_mode_stop">выключать VPN</string>
+
+    <!-- transport names -->
+    <string name="transport_lan">home LAN relay (%1$s)</string>
+    <string name="transport_local">Tor inside the phone (libtor)</string>
+    <string name="transport_public">public SNI relay of the server (%1$s:%2$d)</string>
+    <string name="transport_not_selected">not selected</string>
+
+    <!-- post-stop port states -->
+    <string name="pc_released">released</string>
+    <string name="pc_bound">STILL BOUND</string>
+    <string name="pc_unknown">UNKNOWN (probe timed out)</string>
+
+    <!-- tor tab -->
+    <string name="btn_tor_start">Запустить Tor внутри приложения (libtor)</string>
+    <string name="btn_tor_check">Проверить соединение с Tor</string>
+    <string name="btn_tor_stop">Остановить Tor</string>
+
+    <string name="bridges_hint">Мосты (одна строка на мост: obfs4 &lt;ip&gt;:&lt;порт&gt; &lt;fpr&gt; cert=... iat-mode=0 / webtunnel ...)</string>
+    <string name="btn_bridges_save">Сохранить мосты</string>
+    <string name="btn_bridges_check">Проверить доступность мостов</string>
+    <string name="btn_bridges_fetch">Обновить с bridges.torproject.org (webtunnel+obfs4)</string>
+    <string name="label_socks_user">SOCKS логин (пусто = без авторизации)</string>
+    <string name="label_socks_pass">SOCKS пароль</string>
+    <string name="btn_socks_save">Сохранить логин/пароль SOCKS</string>
+
+    <string name="hint_domain">домен, например example.com</string>
+    <string name="hint_switchy">вставьте switchy.action (user rule url=... forward-socks5t ...)</string>
+
+    <!-- net tab -->
+    <string name="net_detect_hint">Домашняя сеть: детект — TCP-проба LAN-прокси (host:порт ниже). Имя — только для отображения.</string>
+    <string name="label_home_name">Имя домашней сети (например, myhome)</string>
+    <string name="label_lan_host">LAN-прокси: адрес сервера (например, 192.0.2.161)</string>
+    <string name="label_public_host">Публичный адрес сервера</string>
+    <string name="label_tor_socks">Tor SOCKS</string>
+    <string name="label_tpws">tpws</string>
+    <string name="label_relay_tor">SNI-релей Tor</string>
+    <string name="label_relay_tpws">SNI-релей tpws</string>
+    <string name="lan_mode_redirect_text">Дома: переадресовывать трафик на LAN-прокси (VPN не выключать)</string>
+    <string name="lan_mode_stop_text">Дома: выключать VPN (историческое поведение)</string>
+    <string name="btn_net_save">Сохранить сетевые настройки</string>
+    <!-- qva-rg7v: LAN settings file (pull rules + net keys by URL) -->
+    <string name="label_settings_url">URL файла настроек в LAN (например, http://192.168.1.10:8095/settings.json)</string>
+    <string name="btn_settings_fetch">Подтянуть настройки из файла</string>
+    <string name="status_settings_ok">настройки подтянуты: правил изменено %1$d, сетевые ключи применены: %2$s</string>
+    <string name="settings_net_yes">да</string>
+    <string name="settings_net_no">нет</string>
+    <string name="log_settings_empty_url">укажите URL файла настроек</string>
+    <string name="log_settings_not_lan">подтягивание отклонено: http разрешён только для LAN-адресов (127.* / 10.* / 172.16–31.* / 192.168.* / localhost / *.local); для внешних адресов укажите https://</string>
+    <string name="log_settings_fetch_failed">подтягивание настроек не удалось: %1$s — остаются текущие настройки</string>
+    <string name="log_settings_invalid">файл настроек не распознан: %1$s — остаются текущие настройки</string>
+
+    <!-- rules tab -->
+    <string name="col_domain">Домен</string>
+    <string name="col_gateway">Шлюз</string>
+    <string name="btn_rule_add">добавить</string>
+    <string name="btn_rules_reset">Сбросить правила (встроенный список)</string>
+    <string name="btn_rules_import">Импортировать switchy.action</string>
+    <string name="rule_note_manual">ручное правило</string>
+    <!-- qva-rulesux: redesigned Rules tab -->
+    <string name="rules_search_hint">поиск по домену или правилу</string>
+    <string name="rules_filter_all">все</string>
+    <string name="rules_section_user">Мои правила</string>
+    <string name="rules_section_builtin">Встроенные</string>
+    <string name="rules_counter">Показано: %1$d из %2$d</string>
+    <string name="rules_empty">Ничего не найдено</string>
+    <string name="rule_undo">Отменить</string>
+    <string name="rule_removed_snack">Удалено правило: %1$s</string>
+    <string name="rules_add_title">Новое правило</string>
+    <string name="rules_add_hint">Формат: домен (example.com, .example.com — с поддоменами) или CIDR (10.0.0.0/8).</string>
+    <string name="hint_domain_format">домен или CIDR: example.com, 10.0.0.0/8</string>
+    <string name="rule_duplicate">такое правило уже есть</string>
+    <string name="log_rule_duplicate">правило уже есть: %1$s</string>
+    <string name="log_rule_restored">правило восстановлено: %1$s</string>
+    <string name="log_rules_user_removed">пользовательских правил удалено: %1$d</string>
+    <string name="rules_import_title">Импорт switchy.action</string>
+    <string name="rules_import_hint">вставьте switchy.action или JSON-массив правил</string>
+    <string name="rules_import_format">Поддерживаются: switchy.action ({+forward-override{...}} + домены) и JSON [{"route":...,"domain":...}].</string>
+    <string name="btn_rules_import_file">Из файла…</string>
+    <string name="btn_import">Импортировать</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="rules_reset_user">Удалить только мои правила</string>
+    <string name="btn_rules_reset_all">Сбросить всё</string>
+    <string name="rules_reset_title">Сброс правил</string>
+    <string name="rules_reset_message">Сбросить всю таблицу к встроенному списку или удалить только пользовательские правила (добавленные вручную или импортированные)?</string>
+    <string name="rules_route_title">Маршрут: %1$s</string>
+    <string-array name="route_labels">
+        <item>direct (напрямую)</item>
+        <item>tor (SOCKS 9050)</item>
+        <item>tpws (SOCKS 9889)</item>
+        <item>sni-релей -&gt; tor (8443)</item>
+        <item>sni-релей -&gt; tpws (8445)</item>
+    </string-array>
+
+    <!-- diag tab -->
+    <string name="btn_diag">Диагностика путей (LAN/релей/Tor/tpws)</string>
+    <string name="diag_open">открыт</string>
+    <string name="diag_unavailable">недоступен (%1$s)</string>
+    <string name="diag_direct_exit">прямой выход: </string>
+
+    <!-- log / state lines emitted by the UI layer -->
+    <string name="log_rules_loaded">правилов: %1$d, конфигурация: %2$s</string>
+    <string name="log_rules_table">правил в таблице: %1$d</string>
+    <string name="log_vpn_granted">VPN разрешён пользователем — подключаю</string>
+    <string name="log_vpn_denied">VPN не разрешён — остаёмся без туннеля</string>
+    <string name="log_vpn_waiting">VPN-разрешение ещё не выдано — автопилот ждёт согласия</string>
+    <string name="log_vpn_consent">Android запрашивает согласие на VPN — открываю системный диалог</string>
+    <string name="log_front_local">tunnel front: транспорт не выбран — публикуем %1$s:%2$d (локальный tor)</string>
+    <string name="log_front_public">tunnel front: транспорт не выбран — публикуем %1$s:%2$d (публичный релей)</string>
+    <string name="log_vpn_started">VPN-сервис запущен, правила применены</string>
+    <string name="log_stop_inflight">остановка уже выполняется — второе нажатие пропущено</string>
+    <string name="log_stopping">останавливаю VPN…</string>
+    <string name="log_post_stop">post-stop: 127.0.0.1:%1$d %2$s, 127.0.0.1:9051 %3$s (waited %4$d s after stop)</string>
+    <string name="log_stop_cancelled_restore">остановку отменил более поздний connect — туннель и сервис не трогаем, авто-режим возвращаем</string>
+    <string name="log_stop_cancelled_nothing">остановку отменил более поздний connect — останавливать нечего: туннель, сервис и авто-режим не тронуты</string>
+    <string name="log_tor_up">libtor поднят на 127.0.0.1:%1$d — проверяю соединение</string>
+    <string name="log_tor_failed">локальный tor не поднялся: %1$s</string>
+    <string name="log_tor_check">проверка Tor: %1$s</string>
+
+    <string name="log_bridges_saved">мосты сохранены в приложении</string>
+    <string name="log_bridges_check">проверка мостов: %1$s</string>
+    <string name="log_bridges_fetch_dead">bridges.torproject.org недоступен — редактируйте мосты вручную</string>
+    <string name="log_bridges_fetched">получено %1$d свежих мостов</string>
+    <string name="log_socks_reset">SOCKS-логин/пароль сброшены (без авторизации)</string>
+    <string name="log_socks_saved">SOCKS-логин/пароль сохранены (пароль %1$d симв.)</string>
+    <string name="log_net_invalid">сетевые настройки НЕ сохранены: пустой хост или некорректный порт</string>
+    <string name="log_net_saved">сетевые настройки сохранены: %1$s</string>
+    <string name="log_rule_removed">правил удалено: %1$s</string>
+    <string name="log_domain_empty">введите домен</string>
+    <string name="log_switchy_empty">правил в тексте не найдено</string>
+    <string name="ts_fg_failed">foreground НЕ поднят: %1$s</string>
+    <string name="ts_build">tunnel build: %1$d правил, socksAuth=%2$s</string>
+    <string name="ts_establish_failed">tunnel establishment failed: %1$s (проверьте, что TunnelService объявлен в manifest с BIND_VPN_SERVICE)</string>
+    <string name="ts_establish_null">tunnel establishment failed: establish() вернул null</string>
+    <string name="ts_loop_started">tunnel loop стартовал (ждать пакеты в tun)</string>
+    <string name="ts_up">Veerway поднят: %1$d правил, stubs %2$d, relay %3$s, tor %4$s:%5$d</string>
+    <string name="ts_revoked">VPN отозван системой — закрываю туннель</string>
+    <string name="ts_stopped">Veerway остановлен</string>
+</resources>

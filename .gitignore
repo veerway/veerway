@@ -1,0 +1,61 @@
+# --- build artefacts ---
+build/
+dist/
+*.apk
+*.idsig
+*.apk.idsig
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.o
+*.so
+
+# --- large SDK / emulator tooling (kept on disk, never in git) ---
+emu/
+sdknew/
+sdkroot/
+build-tools/
+android.jar
+
+# --- binaries obtained externally (see README "How the binaries are obtained") ---
+libs/
+assets/tor-aarch64
+assets/tor-arm
+assets/torlibs-aarch64/
+assets/torlibs-arm/
+ref/tor-android-*.aar
+ref/orbot/tor-android-*.aar
+
+# --- signing secrets ---
+build/keystore.jks
+keystore.jks
+*.jks
+*.keystore
+.env
+*.pem
+
+# --- logs / transient output ---
+*.log
+*.txt.log
+build_v*.log
+build_log*.txt
+catboost_info/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.gradle/
+.idea/
+.vscode/
+.DS_Store
+local.properties
+
+# --- third-party reference dumps ---
+assets-tor/
+ref/orbot/extracted/
+ref/orbot/extract/
+*.aar
+
+# --- local ticket working area (untracked since qva-z9bl: contains operator-local details) ---
+.tickets/
