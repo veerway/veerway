@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English locale. Keys mirror res/values/strings.xml (default = Russian). -->
+<resources>
+    <!-- app / notification -->
+    <string name="app_name">Veerway</string>
+    <string name="notif_channel_name">Veerway</string>
+    <string name="notif_title">Veerway</string>
+    <string name="notif_tunnel_active">Tunnel is active</string>
+    <!-- Background transition notifications -->
+    <string name="notif_channel_transitions">Transitions</string>
+    <string name="notif_tor_progress">Tor is bootstrapping: %1$d%%</string>
+    <string name="notif_tor_ready">Tor is ready (100%)</string>
+    <string name="notif_vpn_up">VPN is on</string>
+    <string name="notif_vpn_down">VPN is off</string>
+    <string name="notif_home_mode">At home: LAN mode (traffic via the home proxy)</string>
+    <string name="notif_relay_local">Outside home: local Tor</string>
+    <string name="notif_relay_public">Outside home: public relay</string>
+    <string name="notif_transitions_toggle">Transition notifications (Tor ready, VPN, home/relay)</string>
+
+    <!-- header / tabs -->
+    <string name="header_version">Veerway v%1$s (build %2$d)</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_tor">Tor</string>
+    <string name="tab_net">Network</string>
+    <string name="tab_rules">Rules</string>
+    <string name="tab_diag">Diag.</string>
+
+    <!-- status tab -->
+    <string name="btn_connect_vpn">Connect VPN</string>
+    <string name="btn_disconnect_vpn">Disconnect VPN</string>
+    <string name="auto_mode_off">Auto mode: turn off</string>
+    <string name="auto_mode_on">Auto mode: turn on</string>
+
+    <!-- status panel (refresh) -->
+    <string name="status_bootstrap_none">Bootstrap Tor: —</string>
+    <string name="status_bootstrap_pct">Bootstrap Tor: %1$d%%</string>
+    <string name="bootstrap_not_started">Bootstrap Tor: — (not running)</string>
+    <string name="status_transport">Transport: %1$s</string>
+    <string name="transport_not_selected_label">not selected</string>
+    <string name="status_state">State: %1$s</string>
+    <string name="state_start">start</string>
+    <string name="vpn_up">up</string>
+    <string name="vpn_down">not up</string>
+    <string name="status_tor_local">Tor: local, SOCKS 127.0.0.1:%1$d</string>
+    <string name="status_tor_off">Tor: not running ( torHost=%1$s )</string>
+    <string name="status_rules_count">Rules: %1$d</string>
+    <string name="status_home">Home: %1$s (%2$s)</string>
+    <string name="home_mode_redirect">redirect to the LAN proxy</string>
+    <string name="home_mode_stop">turn the VPN off</string>
+
+    <!-- transport names -->
+    <string name="transport_lan">home LAN relay (%1$s)</string>
+    <string name="transport_local">Tor inside the phone (libtor)</string>
+    <string name="transport_public">public SNI relay of the server (%1$s:%2$d)</string>
+    <string name="transport_not_selected">not selected</string>
+
+    <!-- post-stop port states -->
+    <string name="pc_released">released</string>
+    <string name="pc_bound">STILL BOUND</string>
+    <string name="pc_unknown">UNKNOWN (probe timed out)</string>
+
+    <!-- tor tab -->
+    <string name="btn_tor_start">Start Tor inside the app (libtor)</string>
+    <string name="btn_tor_check">Check the Tor connection</string>
+    <string name="btn_tor_stop">Stop Tor</string>
+
+    <string name="bridges_hint">Bridges (one per line: obfs4 &lt;ip&gt;:&lt;port&gt; &lt;fpr&gt; cert=... iat-mode=0 / webtunnel ...)</string>
+    <string name="btn_bridges_save">Save bridges</string>
+    <string name="btn_bridges_check">Check bridge reachability</string>
+    <string name="btn_bridges_fetch">Refresh from bridges.torproject.org (webtunnel+obfs4)</string>
+    <string name="label_socks_user">SOCKS login (empty = no auth)</string>
+    <string name="label_socks_pass">SOCKS password</string>
+    <string name="btn_socks_save">Save SOCKS login/password</string>
+
+    <string name="hint_domain">domain, e.g. example.com</string>
+    <string name="hint_switchy">paste switchy.action (user rule url=... forward-socks5t ...)</string>
+
+    <!-- net tab -->
+    <string name="net_detect_hint">Home network: detection is a TCP probe of the LAN proxy (host:port below). The name is display-only.</string>
+    <string name="label_home_name">Home network name (e.g. myhome)</string>
+    <string name="label_lan_host">LAN proxy: server address (e.g. 192.0.2.161)</string>
+    <string name="label_public_host">Public server address</string>
+    <string name="label_tor_socks">Tor SOCKS</string>
+    <string name="label_tpws">tpws</string>
+    <string name="label_relay_tor">SNI relay Tor</string>
+    <string name="label_relay_tpws">SNI relay tpws</string>
+    <string name="lan_mode_redirect_text">At home: redirect traffic to the LAN proxy (keep the VPN on)</string>
+    <string name="lan_mode_stop_text">At home: turn the VPN off (legacy behaviour)</string>
+    <string name="btn_net_save">Save network settings</string>
+    <!-- LAN settings file (pull rules + net keys by URL) -->
+    <string name="label_settings_url">LAN settings file URL (e.g. http://192.0.2.10:8095/settings.json)</string>
+    <string name="btn_settings_fetch">Fetch settings from the file</string>
+    <string name="status_settings_ok">settings fetched: %1$d rule(s) changed, net keys applied: %2$s</string>
+    <string name="settings_net_yes">yes</string>
+    <string name="settings_net_no">no</string>
+    <string name="log_settings_empty_url">enter the settings file URL</string>
+    <string name="log_settings_not_lan">fetch refused: http is allowed only for LAN addresses (127.* / RFC 1918 private ranges / localhost / *.local); use https:// for public addresses</string>
+    <string name="log_settings_fetch_failed">settings fetch failed: %1$s — current settings stay in effect</string>
+    <string name="log_settings_invalid">settings file not understood: %1$s — current settings stay in effect</string>
+    <!-- Bridges merged in from the settings file -->
+    <string name="log_bridges_merged">bridges from the settings file: %1$d line(s) added</string>
+
+    <!-- rules tab -->
+    <string name="col_domain">Domain</string>
+    <string name="col_gateway">Gateway</string>
+    <string name="btn_rule_add">add</string>
+    <string name="btn_rules_reset">Reset rules (builtin list)</string>
+    <string name="btn_rules_import">Import switchy.action</string>
+    <string name="rule_note_manual">manual rule</string>
+    <!-- Redesigned Rules tab -->
+    <string name="rules_search_hint">search domain or rule</string>
+    <string name="rules_filter_all">all</string>
+    <string name="rules_section_user">My rules</string>
+    <string name="rules_section_builtin">Built-in</string>
+    <string name="rules_counter">Shown: %1$d of %2$d</string>
+    <string name="rules_empty">Nothing found</string>
+    <string name="rule_undo">Undo</string>
+    <string name="rule_removed_snack">Removed rule: %1$s</string>
+    <string name="rules_add_title">New rule</string>
+    <string name="rules_add_hint">Format: domain (example.com, .example.com — includes subdomains) or CIDR (192.0.2.0/24).</string>
+    <string name="hint_domain_format">domain or CIDR: example.com, 192.0.2.0/24</string>
+    <string name="rule_duplicate">this rule already exists</string>
+    <string name="log_rule_duplicate">rule already exists: %1$s</string>
+    <string name="log_rule_restored">rule restored: %1$s</string>
+    <string name="log_rules_user_removed">user rules removed: %1$d</string>
+    <string name="rules_import_title">Import switchy.action</string>
+    <string name="rules_import_hint">paste switchy.action text or a JSON rules array</string>
+    <string name="rules_import_format">Supported: switchy.action ({+forward-override{...}} + domains) and JSON [{"route":...,"domain":...}].</string>
+    <string name="btn_rules_import_file">From file…</string>
+    <string name="btn_import">Import</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="rules_reset_user">Remove only my rules</string>
+    <string name="btn_rules_reset_all">Reset all</string>
+    <string name="rules_reset_title">Reset rules</string>
+    <string name="rules_reset_message">Reset the whole table to the builtin list, or remove only the user rules (added manually or imported)?</string>
+    <string name="rules_route_title">Route: %1$s</string>
+    <string-array name="route_labels">
+        <item>direct</item>
+        <item>tor (SOCKS 9050)</item>
+        <item>tpws (SOCKS 9889)</item>
+        <item>sni-relay -&gt; tor (8443)</item>
+        <item>sni-relay -&gt; tpws (8445)</item>
+    </string-array>
+
+    <!-- diag tab -->
+    <string name="btn_diag">Diagnose paths (LAN/relay/Tor/tpws)</string>
+    <string name="diag_open">open</string>
+    <string name="diag_unavailable">unavailable (%1$s)</string>
+    <string name="diag_direct_exit">direct exit: </string>
+
+    <!-- log / state lines emitted by the UI layer -->
+    <string name="log_rules_loaded">rules: %1$d, config: %2$s</string>
+    <string name="log_rules_table">rules in table: %1$d</string>
+    <string name="log_vpn_granted">VPN approved by the user — connecting</string>
+    <string name="log_vpn_denied">VPN not approved — staying without a tunnel</string>
+    <string name="log_vpn_waiting">VPN permission not granted yet — autopilot waits for consent</string>
+    <string name="log_vpn_consent">Android asks for VPN consent — opening the system dialog</string>
+    <string name="log_front_local">tunnel front: transport not selected — publishing %1$s:%2$d (local tor)</string>
+    <string name="log_front_public">tunnel front: transport not selected — publishing %1$s:%2$d (public relay)</string>
+    <string name="log_vpn_started">VPN service started, rules applied</string>
+    <string name="log_stop_inflight">stop already in progress — second tap skipped</string>
+    <string name="log_auto_inflight">auto-mode disable already in progress — tap skipped</string>
+    <string name="log_front_picking">picking front: probing up to 3 s…</string>
+    <string name="log_connect_inflight">connect already in progress — second tap skipped</string>
+    <string name="log_connect_cancelled">connect cancelled — Disconnect was tapped during the front probe</string>
+    <string name="log_stopping">stopping VPN…</string>
+    <string name="log_post_stop">post-stop: 127.0.0.1:%1$d %2$s, 127.0.0.1:9051 %3$s (waited %4$d s after stop)</string>
+    <string name="log_stop_cancelled_restore">a newer connect cancelled the stop — tunnel and service untouched, auto mode restored</string>
+    <string name="log_stop_cancelled_nothing">a newer connect cancelled the stop — nothing to stop: tunnel, service and auto mode untouched</string>
+    <string name="log_tor_up">libtor is up on 127.0.0.1:%1$d — checking the connection</string>
+    <string name="log_tor_failed">local tor did not start: %1$s</string>
+    <string name="log_tor_check">Tor check: %1$s</string>
+
+    <string name="log_bridges_saved">bridges saved in the app</string>
+    <string name="log_bridges_check">bridges check: %1$s</string>
+    <string name="log_bridges_fetch_dead">bridges.torproject.org unreachable — edit the bridges manually</string>
+    <string name="log_bridges_fetched">received %1$d fresh bridges</string>
+    <string name="log_socks_reset">SOCKS login/password reset (no auth)</string>
+    <string name="log_socks_saved">SOCKS login/password saved (password %1$d chars)</string>
+    <string name="log_net_invalid">network settings NOT saved: empty host or invalid port</string>
+    <string name="log_net_saved">network settings saved: %1$s</string>
+    <string name="log_rule_removed">rule removed: %1$s</string>
+    <string name="log_domain_empty">enter a domain</string>
+    <string name="log_switchy_empty">no rules found in the text</string>
+    <string name="log_rules_file_unreadable">could not open the picked rules file — current rules stay in effect</string>
+    <string name="ts_fg_failed">foreground service not raised: %1$s</string>
+    <string name="ts_build">tunnel build: %1$d rules, socksAuth=%2$s</string>
+    <string name="ts_establish_failed">tunnel establishment failed: %1$s (check that TunnelService is declared in the manifest with BIND_VPN_SERVICE)</string>
+    <string name="ts_establish_null">tunnel establishment failed: establish() returned null</string>
+    <string name="ts_loop_started">tunnel loop started (waiting for packets in tun)</string>
+    <string name="ts_up">Veerway up: %1$d rules, stubs %2$d, relay %3$s, tor %4$s:%5$d</string>
+    <string name="ts_revoked">VPN consent revoked by the system - closing the tunnel</string>
+    <string name="ts_stopped">Veerway stopped</string>
+</resources>

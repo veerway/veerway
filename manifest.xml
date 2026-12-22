@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.veerway"
+    versionCode="1"
+    versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="37"/>
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- needed for the DNS fallback: provider DNS from the LinkProperties of the active network -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- startForeground() is mandatory, otherwise the system kills the VpnService
+         and the tunnel becomes a black hole (packets go nowhere). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- The LAN settings file may be plain http (home file servers rarely
+         carry a cert the phone trusts). The fetch code (RemoteSettings.isPrivateHttpUrl)
+         accepts http:// ONLY for LAN-shaped addresses and https:// elsewhere, so the
+         cleartext exposure stays inside the home network by construction. -->
+    <!-- Secrets (SOCKS credentials, secret bridge paths) live in SharedPreferences and
+         must never reach cloud or adb backups, so backup is disabled entirely; settings
+         are re-importable after reinstall/device migration. -->
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Keep the activity ALIVE across configuration changes (night mode,
+             rotation, window size). The panel state lives in MainViewModel/SharedPreferences
+             and the app theme is fixed (Theme.Material.Light), so a relaunch buys nothing and
+             costs ~10 s of main-thread work (onCreate + first Compose frame) - long enough
+             for the system to raise "Application is not responding" (am_anr, FocusEvent
+             dispatch timeout). Declaring configChanges turns the relaunch into a plain
+             onConfigurationChanged delivery. -->
+        <activity android:name="io.github.veerway.ui.MainActivity" android:exported="true"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|density|smallestScreenSize|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- VpnService.establish() requires the tunnel class to be declared
+             as a service with BIND_VPN_SERVICE: otherwise the framework throws
+             SecurityException("Cannot find io.github.veerway.service.TunnelService"). -->
+        <service
+            android:name="io.github.veerway.service.TunnelService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="systemExempted">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

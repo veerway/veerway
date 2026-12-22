@@ -1,0 +1,235 @@
+# CI: automated APK builds for Veerway via the Gradle publishing path.
+#
+# Jobs:
+#   - gates: the static quality gates (scripts/oracle.sh + scripts/lint.sh) on
+#     every trigger, so a commit can never pass CI with a broken oracle/lint.
+#   - build: the APK build/publishing flow described below.
+#
+# Triggers:
+#   - push to main          -> downloadable artifact veerway-<versionName>-<versionCode>.apk
+#   - push of a tag v*      -> the same build, plus a GitHub Release with the APK attached
+#   - workflow_dispatch     -> manual run (artifact only, no release)
+#
+# Tag builds WITHOUT the KEYSTORE_BASE64 secret never create a GitHub Release:
+# the artifact is marked `-dev.apk` and the job summary flags it loudly, so a
+# missing/renamed secret can never silently publish a dev-signed release.
+#
+# Version is read from manifest.xml (single source of truth, shared with build.sh
+# and build.gradle.kts) - never hardcoded here.
+#
+# Signing: the publication key is supplied through the repository secrets
+# (set on the GitHub repository, never committed):
+#   KEYSTORE_BASE64             base64 of the .jks (keytool-generated, local only)
+#   KEYSTORE_PASSWORD           keystore password
+#   KEY_PASSWORD                key password
+# (key alias: build.gradle.kts defaults to "veerway"; if the publication key
+#  uses a different alias, export VEERWAY_KEY_ALIAS in the build step.)
+# When KEYSTORE_BASE64 is set, the build signs with the publication key. When
+# it is empty (fresh clone / secret removed), build.gradle.kts falls back to
+# its throwaway dev keystore - CI then marks the artifact `-dev.apk` and skips
+# the GitHub Release on tag builds, loudly (log warning + job summary).
+#
+# No personal access tokens: release creation uses the automatic GITHUB_TOKEN
+# (granted contents:write below). No secrets are committed to the repository.
+
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # create the GitHub Release on tag pushes
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17" # AGP 9 minimum
+
+      - name: Set up Gradle (with dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Stage external build dependencies (libtor.so)
+        # The Gradle build consumes the gitignored staged output
+        # (libs/arm64-v8a/libtor.so). --gradle runs only the section the Gradle
+        # path needs and skips the docker/nix toolchain that exists solely for
+        # the build.sh script path.
+        run: bash scripts/bootstrap.sh --gradle
+
+      - name: Build release APK
+        id: signing
+        env:
+          VEERWAY_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          VEERWAY_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            # Publication signing: decode the keystore supplied via repository
+            # secrets; build.gradle.kts picks it up from VEERWAY_KEYSTORE.
+            # Key alias: build.gradle.kts defaults to "veerway" (VEERWAY_KEY_ALIAS unset).
+            echo "KEYSTORE_BASE64 secret present - using publication signing"
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/veerway-release.jks"
+            chmod 600 "$RUNNER_TEMP/veerway-release.jks" # shared runner: no world-readable keystore
+            # GITHUB_ENV only reaches LATER steps, and gradlew runs in THIS one,
+            # so the variable must also be exported in the step shell.
+            export VEERWAY_KEYSTORE="$RUNNER_TEMP/veerway-release.jks"
+            echo "VEERWAY_KEYSTORE=$RUNNER_TEMP/veerway-release.jks" >> "$GITHUB_ENV"
+            echo "publication=true" >> "$GITHUB_OUTPUT"
+          else
+            # Loud dev fallback: the APK will be signed with the throwaway dev
+            # keystore. Later steps mark the artifact `-dev.apk`; tag builds skip
+            # the GitHub Release entirely.
+            echo "WARNING: KEYSTORE_BASE64 secret is EMPTY - falling back to the dev keystore;" >&2
+            echo "WARNING: the artifact will be marked as a DEV build and tag builds will NOT create a GitHub Release." >&2
+            echo "::warning title=Dev-signed build::KEYSTORE_BASE64 secret is empty - the APK is signed with the throwaway dev keystore, not the publication key"
+            echo "publication=false" >> "$GITHUB_OUTPUT"
+          fi
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Clean up decoded keystore
+        # The publication keystore is decoded into $RUNNER_TEMP for the signing
+        # step; remove it as soon as the build consumed it - always(), so a
+        # failed or cancelled build cannot leave it behind either.
+        if: always()
+        run: rm -f "$RUNNER_TEMP/veerway-release.jks"
+
+      - name: Read version from manifest.xml
+        id: version
+        run: |
+          version_name=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' manifest.xml | head -n 1)
+          version_code=$(sed -n 's/.*versionCode="\([^"]*\)".*/\1/p' manifest.xml | head -n 1)
+          if [ -z "$version_name" ] || [ -z "$version_code" ]; then
+            echo "manifest.xml: versionName/versionCode attributes not found" >&2
+            exit 1
+          fi
+          echo "name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "version: $version_name ($version_code)"
+
+      - name: Prepare APK artifact
+        run: |
+          src=$(find build/outputs/apk/release -name '*.apk' -print -quit)
+          if [ -z "$src" ]; then
+            echo "no release APK found under build/outputs/apk/release" >&2
+            exit 1
+          fi
+          name="veerway-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}"
+          if [ "${{ steps.signing.outputs.publication }}" = "true" ]; then
+            cp "$src" "$name.apk"
+          else
+            # Dev-signed build (no publication secret): mark the artifact name so a
+            # dev-signed APK can never be mistaken for a published release.
+            cp "$src" "$name-dev.apk"
+            name="$name-dev"
+            {
+              echo "### ⚠️ DEV-signed build"
+              echo ""
+              echo "The KEYSTORE_BASE64 secret was EMPTY in this run. This APK is signed"
+              echo "with the throwaway **dev keystore**, not the publication key."
+              echo "Tag builds skip the GitHub Release; the artifact is marked \`-dev.apk\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          ls -l veerway-*.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veerway-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}
+          path: veerway-*.apk
+          if-no-files-found: error
+
+      - name: Create GitHub Release (tag v*, publication signing only)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.publication == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: veerway-*.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+        # authenticated with the automatic GITHUB_TOKEN (permissions: contents: write)
+
+      - name: Refuse GitHub Release without the publication secret (tag v*)
+        # A tag push with an empty KEYSTORE_BASE64 must never publish a GitHub
+        # Release: fail loudly in the log and the job summary instead.
+        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.publication != 'true'
+        run: |
+          echo "::error title=GitHub Release refused::tag push without the KEYSTORE_BASE64 secret - only the dev-marked artifact was uploaded; no GitHub Release was created"
+          {
+            echo "### 🛑 GitHub Release NOT created"
+            echo ""
+            echo "This is a \`v*\` tag build, but the KEYSTORE_BASE64 secret was EMPTY."
+            echo "Publishing a dev-signed APK as a release is refused: check the"
+            echo "repository secrets (KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_PASSWORD)"
+            echo "and re-run the release. Only the \`-dev.apk\` artifact was uploaded."
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Fail the run: a v* tag push without the publication secret must be
+          # impossible to miss (the dev-marked artifact is already uploaded).
+          exit 1
+
+  # Static quality gates on every trigger. assembleRelease alone cannot catch a
+  # broken oracle: the gates live in scripts/ and need docker (javac/java/aapt2;
+  # docker is preinstalled on the runner) plus a host nix-shell for kotlinc,
+  # which the nix-installer action below provides. Order matches the local
+  # check.sh: oracle first (its kotlinc.sh stages the kotlin stdlib the lint
+  # test pass consumes), then lint.
+  gates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # the gates only read the tree - no artifact/release writes
+    env:
+      # The first nix-shell probe realizes the whole kotlin closure (nixpkgs
+      # eval + download from cache.nixos.org) on a cold runner; the wrapper's
+      # 180 s default (NIX_PROBE_TIMEOUT, scripts/nix-kotlin.sh) assumes a warm
+      # host, so give the cold run room instead of failing with a misleading
+      # "no working nixpkgs reference".
+      NIX_PROBE_TIMEOUT: "900"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the two dependency pin sets agree
+        # gradle/libs.versions.toml (Gradle path) and scripts/compose-deps.sh
+        # (Gradle-less path) pin the same libraries; if they drift apart, one
+        # build path silently builds older jars. Pure local file comparison -
+        # no network, no toolchain setup - so it runs right after checkout.
+        run: python3 scripts/deps-refresh.py --check
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Add the nixpkgs channel
+        # scripts/nix-kotlin.sh resolves `nix-shell -p kotlin` through NIX_PATH;
+        # a fresh nix install has no channel ("file 'nixpkgs' was not found in
+        # the Nix search path") - this is the exact remedy the wrapper's own
+        # error text prescribes. nixpkgs-unstable keeps kotlin at the
+        # latest-at-build policy the README documents for local hosts.
+        run: |
+          nix-channel --add https://channels.nixos.org/nixpkgs-unstable nixpkgs
+          nix-channel --update
+
+      - name: Stage gate dependencies
+        # Full bootstrap (checksum-verified, all outputs gitignored): the gates
+        # consume android.jar (kotlinc/javac classpaths), build-tools 34 aapt2
+        # (gen-r.sh inside kotlinc.sh), the staged kotlin stdlib + compose
+        # compiler plugin and the compose jar closure.
+        run: bash scripts/bootstrap.sh
+
+      - name: Oracle gate
+        run: bash scripts/oracle.sh
+
+      - name: Lint gate
+        run: bash scripts/lint.sh

@@ -1,0 +1,34 @@
+# sha256 pins for the SEED artifacts of scripts/compose_deps.py (hard gate: a
+# mismatch aborts the run). Lines are in `sha256sum` format: "<hash>  <key>",
+# where <key> is the cache file name - the pom lives under build-tools/compose/poms/,
+# the binary under build-tools/compose/cache/.
+#
+# Scope: every pom + binary the seed coordinates stage directly (KMP roots stage
+# their -android/-jvm variant instead of a binary of their own). Transitive
+# artifacts are NOT pinned here - scripts/compose_deps.py verifies them against
+# the checksum sidecars the repositories publish (canonical source preferred).
+#
+# Bump procedure: see the header of scripts/compose-deps.sh. A seed whose pin is
+# missing or stale makes the run fail loudly and prints ready-to-paste lines.
+bf9cde48e18ac05a3d066a19f7320d5942d14c292d6743b2359a4c7c97ca209c  androidx.compose.runtime.runtime-android.1.13.1.pom
+245e70e0f13d63b590cbe165704cc8158d241ee726525844bc2277bffa9b4c99  androidx.compose.runtime.runtime-android.1.13.1.aar
+eff83aa9b0c06f4086acd5b0a8ae79b141d916a5f8a4e8fce5befbbbc598affd  androidx.compose.runtime.runtime-saveable-android.1.13.1.pom
+ed6bab1da36afa5b3d0937a33a3129727c4e9d53a8df0031f8db24a24b486af5  androidx.compose.runtime.runtime-saveable-android.1.13.1.aar
+3113c85a95419678d4322a1753ea9f151d68573e41ae9cf9d7e5c2ed6616eef8  androidx.compose.ui.ui-android.1.13.1.pom
+f8794175155520e06cbdff2e16d6bbe7a36e91710dd58f67ffb4cb1db30e2929  androidx.compose.ui.ui-android.1.13.1.aar
+5425d933be0341581225620dfbd4a582f4b0fe7a8dabd6d412bfc5efc45b3adf  androidx.compose.foundation.foundation-android.1.13.1.pom
+e591e63ca950ae6d8caa0134e12bf5be76915d3e50fe1adb58aeb001849e49ee  androidx.compose.foundation.foundation-android.1.13.1.aar
+7657336a442c4965a3ce575c484544d2a91b3380afea2bb1213d122275ef6070  androidx.compose.material3.material3-android.1.5.0.pom
+dd17540643810cd13007f64c85091fd98c6f7e7619437d2fd18e0c2e41155ee1  androidx.compose.material3.material3-android.1.5.0.aar
+552da05aecf16306a1926f555040e570b1cc11d4b4644952f86b0a2dbf3ee7eb  androidx.compose.material.material-ripple-android.1.13.1.pom
+06c56428fbcd7f8bfd1ca2e4667fba374e790143165f66829e0987781fb83c7f  androidx.compose.material.material-ripple-android.1.13.1.aar
+a5c53e074754835d30621618616e783b5b71875c2e7988ab06082348152e314e  androidx.activity.activity.1.13.0.pom
+bd4f19a5f00effed0eecad0a310b1f2169b9fc66236a3ba743a222eb77747ee1  androidx.activity.activity.1.13.0.aar
+cb6a8ff89ffb7f107f214050e9fb32b0d0b0f665d8de7c9e4e2a4d5fea9951e9  androidx.activity.activity-compose.1.13.0.pom
+2b5da3033d4924e833868e140c3edfc0c03208710b6b9fb2c9d9a47560ba55fa  androidx.activity.activity-compose.1.13.0.aar
+59e583b7f9c521b00bba4b15e1f4d35059e5aedc512a5cf7fa2a0731b1646254  androidx.lifecycle.lifecycle-runtime-android.2.11.1.pom
+f2d47c2a332fe66a0119958c5d7e4ad8e8f9c1da0672adf00bbd728791c91481  androidx.lifecycle.lifecycle-runtime-android.2.11.1.aar
+224567420d3e0ed5fef40f789fded45dfd51b162319e28d77d3c9a8dec4821b8  org.jetbrains.kotlinx.kotlinx-coroutines-android.1.11.0.pom
+c2cb206d27017c7d1bf5ff179787397543d13748dbabb0d7237e1585e0b29044  org.jetbrains.kotlinx.kotlinx-coroutines-android.1.11.0.jar
+dd54b97aa3fab91fc24f5df2916c22be9429a339d2f45b7ff092332f6c19dc39  org.jetbrains.kotlinx.kotlinx-coroutines-core-jvm.1.11.0.pom
+d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa  org.jetbrains.kotlinx.kotlinx-coroutines-core-jvm.1.11.0.jar

@@ -1,0 +1,374 @@
+
+# Couchsurfing - direct exit (blocks Tor)
+{+forward-override{forward .}}
+.couchsurfing.com
+.production-origin-cdn.couchsurfing.com
+# Reddit - direct exit (open in RF; Tor breaks the WebSocket chat)
+.reddit.com
+.redd.it
+.redditstatic.com
+.redditmedia.com
+.cookielaw.org
+.recurly.com
+# API + CDN - direct exit (CloudFront reachable from RF, DPI does not cut it)
+.d2dc5pqqtzsz5o.cloudfront.net
+.d3ein8cez2g7jh.cloudfront.net
+# DeepSeek API - direct exit through the CloudFront edge from the DNS stub (see dnsmasq).
+# Used to go through Tor: TLS 3 s, the stream dropped, Privoxy returned 503 Connect failed.
+.api.deepseek.com
+# --- YouTube: direct exit (experiment 22.09.2026) -------------------------------------
+# Before that the page + video went through Tor: 22 s per page, 0.5-0.6 Mbit/s per stream.
+# Direct: page ~1 s, dl.google.com 1.43 MB/s. IMPORTANT: youtube.com and googlevideo.com
+# must be on ONE leg (the ip= binding of the player URL -> otherwise 403 from gvs).
+# Rollback: move these lines back to the Tor section and `nixos-rebuild switch` + `systemctl restart privoxy`.
+.youtube.com
+.googlevideo.com
+.ggpht.com
+.ytimg.com
+.youtube.googleapis.com
+.youtu.be
+.youtube-nocookie.com
+# Unblocking google-analytics (couchsurfing required)
+{-block}
+.google-analytics.com
+
+# Snapchat - DPI block in RF (direct TLS timeout), Tor blocks Snapchat (403).
+# Discord - DPI block in RF. 16.10.2026 all of Discord moved to the DIRECT exit through tpws:
+# the nfqws fakedsplit+badsum strategy holds both realtime and large bodies (page 76 KB/0.48 s,
+# JS 1.19 MB/0.79 s), so Tor is no longer needed for anything except edge cases.
+# Realtime (voice/video/sharing): WebSocket on *.discord.gg and the media hosts *.discord.media must
+# be direct and low-latency - Tor was not fit for RTC (the WS 101 handshake only arrived after 30 s).
+# The media itself does not go through the proxy at all: it is DTLS/UDP 443 on 162.159.128.0/20 (Cloudflare Spectrum).
+# Rollback: move the .discord.com...discordapp.net block back to the Tor section and `nixos-rebuild switch`.
+{+forward-override{forward-socks5 127.0.0.1:9889 .}}
+.snapchat.com
+.sc-gw.com
+.sc-cdn.net
+.bitmoji.com
+.discord.gg
+.discord.media
+gateway.discord.gg
+.discord.com
+.discordapp.com
+cdn.discordapp.com
+media.discordapp.net
+dl.discordapp.net
+updates.discord.com
+api.discord.com
+status.discord.com
+.discord.net
+.discordstatus.com
+.discord.co
+discord-activities.com
+discord.space
+discordservers.com
+discordapp.net
+
+{+forward-override{forward-socks5 192.0.2.161:9050 .}}
+.youtubei.googleapis.com
+# (youtubei.googleapis.com is the only YouTube host on Tor: its TLS directly is cut
+#  by DPI (measurement 22.09.2026: TCP ok, TLS timeout 15 s; through Tor 400/200 in 1.4 s).
+#  Exception to the "all YouTube on one leg" rule: the player URL (videoplayback, ip=)
+#  comes from www.youtube.com/youtubei/v1/player, and www.youtube.com is direct.)
+# YouTube (page + video) moved to the DIRECT exit on 22.09.2026 - see the direct section above.
+# All YouTube domains must go on ONE leg: the ip= in videoplayback is bound to the IP
+# of the requester, otherwise the CDN returns 403.
+grok.com
+.grok.com
+.x.ai
+# Discord as a whole moved to the direct exit on 16.10.2026 - see the tpws section above (rollback there too).
+.stream-io-api.com
+.research.net
+.couchers.org
+.instagram.com
+.threads.com
+.threads.net
+.fbcdn.net
+download2.gluonhq.com
+.nordcdn.com
+.expressvpn.com
+.d3js.org
+.openai.com
+.whatsapp.net
+.whatsapp.com
+.google.com
+.gstatic.com
+.gemini.google.com
+.chatgpt.com
+.chat.deepseek.com
+.platform.deepseek.com
+.www.deepseek.com
+.verint-cdn.com
+.imf.org
+.linkedin.com
+.nvidia.com
+.openclaw.ai
+# Hermes: model catalog and docs (direct exit = timeout, through Tor = 301/200)
+.nousresearch.com
+.npmjs.org
+.licdn.com
+.adobedtm.com
+.belavia.by
+.websky.aero
+.s3-us-west-2.amazonaws.com
+.x.com
+.invideo.io
+.oaistatic.com
+# .example.com was REMOVED from the Tor section on 29.10.2026: in Privoxy the LAST matching rule wins,
+# and Tor cannot reach the LAN address 192.0.2.161 - the local services through the proxy :8118
+# returned 000. The direct .example.com entry ("Local services" section) is the main one again.
+.cfapi.net
+.openstreetmap.org
+.canva.com
+.googleadservices.com
+.cdninstagram.com
+.nextcloud.com
+.localai.io
+.microsoft.com
+.mistral.ai
+.4pda.to
+.psiphon.ca
+.overpass-api.de
+.overpass-turbo.eu
+.cookielaw.org
+.sstatic.net
+.fbsbx.com
+.google-analytics.com
+.slowly.app
+.getslowly.com
+.googlesyndication.com
+.doubleclick.net
+.facebook.com
+.facebook.net
+.termly.io
+.deepstatemap.live
+.redgifs.com
+.livedeepstatemap.live
+.twimg.com
+.twitter.com
+.oaiusercontent.com
+chatgpt.com
+openai.com
+.x.com
+.cloudflareinsights.com
+.torproject.org
+.jetbrains.com
+.telegram.com
+.telegram.org
+.t.me
+.telesco.pe
+.telegram.me
+.telegra.ph
+.tg.dev
+.telega.one
+.telegram.dog
+.comments.app
+.graph.org
+.telegram.space
+.tx.me
+
+# OpenRouter - all requests through Tor (06.11.2026, on request): the direct path from RF = 403
+# (geoblock), through Tor = 200. forward-socks5t = resolution on the Tor exit.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+openrouter.ai
+.openrouter.ai
+
+# Claude / Anthropic - the service geoblocks RF (claude.ai/app-unavailable-in-region),
+# so only through Tor. forward-socks5t = resolution on the Tor exit side,
+# so the local DNS (stubs/poisoning) does not interfere.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+claude.ai
+.claude.ai
+claude.com
+.claude.com
+.anthropic.com
+.claudeusercontent.com
+.statsigapi.net
+.browser-intake-datadoghq.com
+claude.dev
+.claude.dev
+# --- Crypto wallets and networks (MetaMask, Tonkeeper, WalletConnect) - through Tor ---
+# Why: the wallet RPC/backends see the IP + which networks and when the user
+# works with; the addressed RPC traffic reveals the activity. Plus some backends
+# geoblock RF / are cut by TSPU. Route: Tor (the only working proxy path:
+# tpws on the Cloudflare hosts returns 000, see the log below).
+# forward-socks5t = resolution on the Tor exit, so the local DNS (stubs/poisoning) does not interfere.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+# MetaMask / ConsenSys: extension, mobile app, Infura RPC, telemetry
+.metamask.io
+.cx.metamask.io
+.infura.io
+.segment.io
+# EVM networks: RPCs built into MetaMask + explorers
+.polygon-rpc.com
+.llamarpc.com
+.ankr.com
+.binance.org
+.defibit.io
+.ninicoin.io
+.publicnode.com
+.bnbchain.org
+.cloudflare-eth.com
+.merkle.io
+.flashbots.net
+.drpc.org
+.1rpc.io
+.avax.network
+# Avalanche (ava.network): API/nodes/explorer - directly cut by SNI (000), through Tor - 200.
+# .avax.network is already in the list above; the real API family is .ava.network.
+.ava.network
+.optimism.io
+.arbitrum.io
+.base.org
+.gnosischain.com
+.celo.org
+.linea.build
+.etherscan.io
+.blockscout.com
+.lineascan.build
+# TON: Tonkeeper, TonAPI, TON Center, popular dApps
+.tonkeeper.com
+.tonapi.io
+.toncenter.com
+.ton.org
+.ton.app
+.tonconsole.com
+.tonviewer.com
+.tonwhales.com
+.ton.diamonds
+.toncoin.org
+.ston.fi
+.dedust.io
+.getgems.io
+.fragment.com
+# WalletConnect / Reown - wallet connection to a dApp
+.walletconnect.com
+.walletconnect.org
+.walletconnect.network
+.web3modal.com
+.web3modal.org
+.reown.com
+# Price APIs that wallets pull
+.coingecko.com
+.coinmarketcap.com
+.llama.fi
+
+# --- Snapchat: heavy static/CDN - through Tor ---
+# Reason: the direct desync path (tpws+nfqws) TEARS large bodies. Measurement 18.09.2026 through Privoxy:
+# main-*.js got 15928 of 191525 B, _app-*.js - 15919 of 2095042 B (and hung until timeout),
+# some chunks - outright 000; while 11-13 KB files went through whole. Through Tor the same files
+# arrive whole: _app.js 2 MB in 7.7 s (~270 KB/s), the static.snapchat.com page - 200.
+# Only the interactive part stays on tpws (www/web/app/api/*.sc-gw.com - small responses):
+# www.snapchat.com and gcp.api.snapchat.com return 403 from Tor exits, so they cannot go through Tor.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+static.snapchat.com
+.sc-cdn.net
+.bitmoji.com
+
+# --- Strava: RF geoblock on the CloudFront side + some Tor exits in the WAF block ---
+# Measurement 02.10.2026: the direct exit returns 403 "The Amazon CloudFront distribution is configured
+# to block access from your country" on www/apex/labs; strava.zendesk.com and blog.strava.com
+# do not connect directly at all (direct=000). Through Tor: www=200 (637 KB page in full),
+# apex=301, labs=200, zendesk=301. The Strava API lives on www.strava.com/api/v3 (api.strava.com is
+# NXDOMAIN). IMPORTANT: web-assets.strava.com (all JS/CSS, 96 links on the main page), stories/press/
+# support and both asset CDNs (d3nn82uaxijpm6, d21y75miwcfqoq) are NOT blocked - the real paths
+# return 200 in full and directly (checked: a 154,774 B JS chunk identical from both legs; 403 on
+# the CDN root is CloudFront's normal answer to an unknown path, not a geoblock). We keep them
+# DIRECT in a separate block below, otherwise the 96 assets would go through Tor and the page would stall.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.strava.com
+strava.com
+strava.zendesk.com
+
+# Strava: unblocked heavy hosts - direct exit (in Privoxy the LAST matching
+# block wins, so these exact hosts override .strava.com above)
+{+forward-override{forward .}}
+web-assets.strava.com
+stories.strava.com
+press.strava.com
+support.strava.com
+d3nn82uaxijpm6.cloudfront.net
+d21y75miwcfqoq.cloudfront.net
+  
+# Cloudflare WARP API - only through Tor (direct exit = 000, SNI block).
+# The block comes last: in Privoxy the last matching rule wins.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.cloudflareclient.com
+.warp.cloudflare.com
+
+# --- Gemini / Google AI (and Fitbit API): DIRECT exit --------------------------------
+# Added 14.10.2026. The block comes last: in Privoxy the last matching
+# rule wins, and .google.com/.gemini.google.com above send these hosts to Tor, where Google
+# returns 403 ("Error 403 (Forbidden)!!1" - gemini.google.com, aistudio.google.com,
+# generativelanguage.googleapis.com). Directly: 200/302/404 in 0.04-0.2 s.
+# The DNS stubs for the same hosts were removed in dnsmasq (see address=) - they were the cause of 000.
+{+forward-override{forward .}}
+.gemini.google.com
+generativelanguage.googleapis.com
+.aistudio.google.com
+aisandbox-pa.googleapis.com
+alkalimakersuite-pa.clients6.google.com
+webchannel-alkalimakersuite-pa.clients6.google.com
+aitestkitchen.withgoogle.com
+assistant-s3-pa.googleapis.com
+jules.google.com
+labs.google
+notebooklm.google
+notebooklm.google.com
+o.pki.goog
+proactivebackend-pa.googleapis.com
+robinfrontend-pa.googleapis.com
+stitch.withgoogle.com
+api.fitbit.com
+fitbit-pa.googleapis.com
+fitbit.google.com
+fitbitvestibuleshim-pa.googleapis.com
+
+# --- BleachBit (scoop on the LAN laptop) -> Tor --------------------------------------
+# 24.10.2026: on the laptop 192.0.2.106 scoop could not download BleachBit-6.0.6-portable.zip.
+# Measurement from this host: the direct path and privoxy-direct return 200, but the body drips at ~1 KB/s
+# (19-22 KB per 20 s) - TSPU throttles the Cloudflare host; through Tor 306 KB/s (6.1 MB in 20 s).
+# forward-socks5t = resolution on the exit node (protection against DNS stubs).
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.bleachbit.org
+
+# --- PDFgear (scoop/installer on the LAN laptop) -> Tor -------------------------------
+# 24.10.2026: downloadfiles.pdfgear.com (Cloudflare, S3 backend) the same way:
+# the direct path and privoxy-direct return 200, but the body ~1 KB/s (19 KB in 20 s);
+# through Tor 140 KB/s. The file is 138 MB, so through Tor that is ~16 minutes - but there is no other way.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.pdfgear.com
+
+# --- ReVanced (revanced.app) -> Tor ---------------------------------------------
+# 12.11.2026: revanced.app (Cloudflare, colo ARN) is unavailable via the direct path: TLS passes,
+# the server starts sending the body (16-19 KB), but the connection breaks without EOF - curl/browser
+# hang until the 30-60 s timeout. /download and small resources pass, large bodies (root,
+# /contributors, /donate, JS/CSS assets) do not. Through Tor the same host is served in full in
+# 0.6-1.5 s (5/5 attempts). The same class of problem as BleachBit/PDFgear above.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.revanced.app
+
+# --- Patch My PC (patchmypc.com) -> Tor ---------------------------------------
+# 13.11.2026: the direct path returns 200, but the body drags at ~450 B/s and breaks
+# (17 KB of 502 KB in 40 s, 3/3) - TSPU throttles the Cloudflare host, same class,
+# as ReVanced/BleachBit/PDFgear. Through Tor the page arrives in full in 1.7-5 s
+# (502 KB, 90-300 KB/s). CleanTalk threatens: some Tor exits get 403 on
+# some paths (/.exe, /wp-json) - a repeated request usually passes.
+{+forward-override{forward-socks5t 192.0.2.161:9050 .}}
+.patchmypc.com
+patchmypc.com
+
+# ==== LOCAL SERVICES (.example.com) - the section MUST come LAST ==========
+# In Privoxy the LAST matching rule wins, so only here the local
+# domains are guaranteed to get the direct exit and unblocking: no Tor/tpws-
+# section above (including an accidentally duplicated .example.com) will hijack them.
+#  -block is mandatory: the stock default.action contains the generic `.metrics.` block
+#  (web beacons), it matches by substring in the host name - metrics.example.com through
+#  the proxy returned 403 "Request blocked by Privoxy" (checked 30.10.2026).
+#  -filter / -fast-redirects: we do not let Privoxy modify the response body and unwind
+#  the redirects of local SPA/API.
+#  ⚠️ Privoxy 4.1 does NOT know the `block-as-image` action: the section with it is not parsed and
+#  privoxy does not start at all ("can't completely parse the action section",
+#  checked with `privoxy --config-test`) - so only -block here.
+{+forward-override{forward .} -block -filter -fast-redirects}
+.example.com
